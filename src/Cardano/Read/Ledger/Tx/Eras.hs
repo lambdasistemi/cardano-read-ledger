@@ -1,6 +1,7 @@
--- |
--- Copyright: © 2020 IOHK
--- License: Apache-2.0
+{- |
+Copyright: © 2020 IOHK
+License: Apache-2.0
+-}
 module Cardano.Read.Ledger.Tx.Eras
     ( onTx
     )

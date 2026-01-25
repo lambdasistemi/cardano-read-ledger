@@ -1,10 +1,11 @@
 {-# LANGUAGE UndecidableInstances #-}
 
--- |
--- Copyright: © 2024 Cardano Foundation
--- -- License: Apache-2.0
--- --
--- -- The 'BHeader' type represents a block header.
+{- |
+Copyright: © 2024 Cardano Foundation
+-- License: Apache-2.0
+--
+-- The 'BHeader' type represents a block header.
+-}
 module Cardano.Read.Ledger.Block.BHeader
     ( BHeader (..)
     , BHeaderT

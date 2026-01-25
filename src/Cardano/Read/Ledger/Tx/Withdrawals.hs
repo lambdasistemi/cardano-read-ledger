@@ -1,11 +1,12 @@
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoMonomorphismRestriction #-}
 
--- |
--- Copyright: © 2020-2022 IOHK
--- License: Apache-2.0
---
--- Raw withdrawals data extraction from 'Tx'
+{- |
+Copyright: © 2020-2022 IOHK
+License: Apache-2.0
+
+Raw withdrawals data extraction from 'Tx'
+-}
 module Cardano.Read.Ledger.Tx.Withdrawals
     ( WithdrawalsType
     , Withdrawals (..)

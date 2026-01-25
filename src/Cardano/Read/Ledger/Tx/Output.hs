@@ -1,10 +1,11 @@
 {-# LANGUAGE UndecidableInstances #-}
 
--- |
--- Copyright: © 2024 Cardano Foundation
--- License: Apache-2.0
---
--- Era-indexed transaction output.
+{- |
+Copyright: © 2024 Cardano Foundation
+License: Apache-2.0
+
+Era-indexed transaction output.
+-}
 module Cardano.Read.Ledger.Tx.Output
     ( OutputType
     , Output (..)
@@ -140,9 +141,10 @@ value f (Output x) = Value (f x)
 
 {-# INLINEABLE upgradeToOutputBabbage #-}
 
--- | Upgrade an 'Output' to the 'Babbage' era if possibile.
---
--- Hardfork: Update this function to the new era.
+{- | Upgrade an 'Output' to the 'Babbage' era if possibile.
+
+Hardfork: Update this function to the new era.
+-}
 upgradeToOutputBabbage
     :: forall era
      . IsEra era
@@ -175,9 +177,10 @@ upgradeToOutputBabbage = case theEra :: Era era of
 
 {-# INLINEABLE upgradeToOutputConway #-}
 
--- | Upgrade an 'Output' to the 'Conway' era.
---
--- Hardfork: Update this function to the next era.
+{- | Upgrade an 'Output' to the 'Conway' era.
+
+Hardfork: Update this function to the next era.
+-}
 upgradeToOutputConway
     :: forall era. IsEra era => Output era -> Output Conway
 upgradeToOutputConway = case theEra :: Era era of
@@ -239,9 +242,10 @@ serializeOutput = case theEra :: Era era of
 
 {-# INLINEABLE deserializeOutput #-}
 
--- | Deserialize an 'Output' from the binary format.
---
--- prop> ∀ o.  deserializeOutput (serializeOutput o) == Just o
+{- | Deserialize an 'Output' from the binary format.
+
+prop> ∀ o.  deserializeOutput (serializeOutput o) == Just o
+-}
 deserializeOutput
     :: forall era
      . IsEra era

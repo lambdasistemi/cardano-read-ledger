@@ -1,8 +1,9 @@
--- |
--- Copyright: © 2024 Cardano Foundation
--- License: Apache-2.0
---
--- Abstract and specific Hash functionality.
+{- |
+Copyright: © 2024 Cardano Foundation
+License: Apache-2.0
+
+Abstract and specific Hash functionality.
+-}
 module Cardano.Read.Ledger.Hash
     ( -- * Core operations
       H.Hash
