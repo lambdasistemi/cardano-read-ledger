@@ -8,8 +8,11 @@ License: Apache-2.0
 Reference input data extraction from 'Tx'
 -}
 module Cardano.Read.Ledger.Tx.ReferenceInputs
-    ( ReferenceInputsType
+    ( -- * Reference input type
+      ReferenceInputsType
     , ReferenceInputs (..)
+
+      -- * Extraction
     , getEraReferenceInputs
     )
 where
@@ -47,6 +50,11 @@ import Data.Set
     ( Set
     )
 
+-- |
+-- Era-specific reference inputs type.
+--
+-- Pre-Babbage eras return unit @()@ as reference inputs are not supported.
+-- Babbage and later return a set of inputs read without being consumed.
 type family ReferenceInputsType era where
     ReferenceInputsType Byron = ()
     ReferenceInputsType Shelley = ()
@@ -56,6 +64,7 @@ type family ReferenceInputsType era where
     ReferenceInputsType Babbage = Set SH.TxIn
     ReferenceInputsType Conway = Set SH.TxIn
 
+-- | Era-indexed reference inputs wrapper.
 newtype ReferenceInputs era = ReferenceInputs (ReferenceInputsType era)
 
 deriving instance
@@ -64,6 +73,8 @@ deriving instance
     Eq (ReferenceInputsType era) => Eq (ReferenceInputs era)
 
 {-# INLINEABLE getEraReferenceInputs #-}
+
+-- | Extract the reference inputs from a transaction in any era.
 getEraReferenceInputs
     :: forall era. IsEra era => Tx era -> ReferenceInputs era
 getEraReferenceInputs = case theEra @era of

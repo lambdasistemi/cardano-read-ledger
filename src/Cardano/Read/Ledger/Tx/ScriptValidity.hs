@@ -8,8 +8,11 @@ License: Apache-2.0
 Raw mint data extraction from 'Tx'
 -}
 module Cardano.Read.Ledger.Tx.ScriptValidity
-    ( ScriptValidityType
+    ( -- * Script validity type
+      ScriptValidityType
     , ScriptValidity (..)
+
+      -- * Extraction
     , getEraScriptValidity
     ) where
 
@@ -40,6 +43,11 @@ import Control.Lens
     ( (^.)
     )
 
+-- |
+-- Era-specific script validity type.
+--
+-- Pre-Alonzo eras return unit @()@ as they lack Plutus scripts.
+-- Alonzo and later return 'IsValid' indicating script validation result.
 type family ScriptValidityType era where
     ScriptValidityType Byron = ()
     ScriptValidityType Shelley = ()
@@ -49,6 +57,7 @@ type family ScriptValidityType era where
     ScriptValidityType Babbage = IsValid
     ScriptValidityType Conway = IsValid
 
+-- | Era-indexed script validity tag wrapper.
 newtype ScriptValidity era = ScriptValidity (ScriptValidityType era)
 
 deriving instance
@@ -57,6 +66,8 @@ deriving instance
     Eq (ScriptValidityType era) => Eq (ScriptValidity era)
 
 {-# INLINEABLE getEraScriptValidity #-}
+
+-- | Extract the script validity tag from a transaction in any era.
 getEraScriptValidity
     :: forall era. IsEra era => Tx era -> ScriptValidity era
 getEraScriptValidity = case theEra @era of

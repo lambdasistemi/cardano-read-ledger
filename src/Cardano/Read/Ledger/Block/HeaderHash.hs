@@ -1,10 +1,23 @@
+-- |
+-- Module      : Cardano.Read.Ledger.Block.HeaderHash
+-- Copyright   : © 2024 Cardano Foundation
+-- License     : Apache-2.0
+--
+-- Block header hash types and extraction. Header hashes uniquely identify
+-- blocks and are used for chain linking (each block references the hash
+-- of its predecessor).
 module Cardano.Read.Ledger.Block.HeaderHash
-    ( HeaderHash (..)
+    ( -- * Header hash types
+      HeaderHash (..)
     , HeaderHashT
-    , getEraHeaderHash
-    , EraIndependentBlockHeader
     , RawHeaderHash
+    , EraIndependentBlockHeader
+
+      -- * Extraction
+    , getEraHeaderHash
     , getRawHeaderHash
+
+      -- * Previous header hash
     , PrevHeaderHash (..)
     , PrevHeaderHashT
     , getEraPrevHeaderHash
@@ -90,10 +103,12 @@ type family HeaderHashT era where
     HeaderHashT Babbage = ShelleyHash
     HeaderHashT Conway = ShelleyHash
 
--- | Era-specific header hash type from the ledger
+-- | Era-indexed block header hash wrapper.
 newtype HeaderHash era = HeaderHash (HeaderHashT era)
 
 {-# INLINEABLE getEraHeaderHash #-}
+
+-- | Extract the header hash from a block in any era.
 getEraHeaderHash
     :: forall era. IsEra era => Block era -> HeaderHash era
 getEraHeaderHash = case theEra @era of
@@ -127,6 +142,8 @@ mockRawHeaderHash n =
         (error "undefined :: EraIndependentBlockHeader")
 
 {-# INLINEABLE getRawHeaderHash #-}
+
+-- | Convert an era-specific header hash to an era-independent raw hash.
 getRawHeaderHash
     :: forall era. IsEra era => HeaderHash era -> RawHeaderHash
 getRawHeaderHash = case theEra @era of

@@ -8,8 +8,11 @@ License: Apache-2.0
 Raw certificate data extraction from 'Tx'
 -}
 module Cardano.Read.Ledger.Tx.Certificates
-    ( CertificatesType
+    ( -- * Certificate type
+      CertificatesType
     , Certificates (..)
+
+      -- * Extraction
     , getEraCertificates
     )
 where
@@ -50,6 +53,12 @@ import Data.Sequence.Strict
     ( StrictSeq
     )
 
+-- |
+-- Era-specific certificate type.
+--
+-- Byron returns unit @()@ as staking is not supported.
+-- Shelley through Babbage use 'ShelleyTxCert' for staking operations.
+-- Conway uses 'ConwayTxCert' which adds governance certificates.
 type family CertificatesType era where
     CertificatesType Byron =
         ()
@@ -65,6 +74,8 @@ type family CertificatesType era where
         StrictSeq (ShelleyTxCert Babbage)
     CertificatesType Conway =
         StrictSeq (ConwayTxCert Conway)
+
+-- | Era-indexed stake certificates wrapper.
 newtype Certificates era = Certificates (CertificatesType era)
 
 deriving instance

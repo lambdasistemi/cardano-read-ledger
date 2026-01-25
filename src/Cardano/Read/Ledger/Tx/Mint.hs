@@ -8,8 +8,11 @@ License: Apache-2.0
 Raw mint data extraction from 'Tx'
 -}
 module Cardano.Read.Ledger.Tx.Mint
-    ( MintType
+    ( -- * Mint type
+      MintType
     , Mint (..)
+
+      -- * Extraction
     , getEraMint
     ) where
 
@@ -45,6 +48,11 @@ import Control.Lens
     ( view
     )
 
+-- |
+-- Era-specific minting type.
+--
+-- Pre-Mary eras return unit @()@ as native tokens are not supported.
+-- Mary and later return 'MultiAsset' representing minted\/burned tokens.
 type family MintType era where
     MintType Byron = ()
     MintType Shelley = ()
@@ -54,12 +62,15 @@ type family MintType era where
     MintType Babbage = MultiAsset
     MintType Conway = MultiAsset
 
+-- | Era-indexed minting\/burning wrapper.
 newtype Mint era = Mint (MintType era)
 
 deriving instance Show (MintType era) => Show (Mint era)
 deriving instance Eq (MintType era) => Eq (Mint era)
 
 {-# INLINEABLE getEraMint #-}
+
+-- | Extract the minted\/burned native tokens from a transaction in any era.
 getEraMint :: forall era. IsEra era => Tx era -> Mint era
 getEraMint = case theEra @era of
     Byron -> \_ -> Mint ()

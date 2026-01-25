@@ -26,7 +26,7 @@ module Cardano.Read.Ledger.Hash
     , H.hashToStringAsHex
     , H.hashFromStringAsHex
 
-      -- * Specific Hash algorithms
+      -- * Specific hash algorithms
     , Blake2b_224
     , Blake2b_256
     ) where

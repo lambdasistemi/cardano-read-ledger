@@ -5,7 +5,10 @@ License: Apache-2.0
 Binary serialization of transactions.
 -}
 module Cardano.Read.Ledger.Tx.CBOR
-    ( serializeTx
+    ( -- * Serialization
+      serializeTx
+
+      -- * Deserialization
     , deserializeTx
     )
 where

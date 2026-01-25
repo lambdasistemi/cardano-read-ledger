@@ -7,8 +7,11 @@ License: Apache-2.0
 Era-indexed block header type and extraction.
 -}
 module Cardano.Read.Ledger.Block.BHeader
-    ( BHeader (..)
+    ( -- * Block header type
+      BHeader (..)
     , BHeaderT
+
+      -- * Extraction
     , getEraBHeader
     ) where
 
@@ -51,6 +54,7 @@ import Ouroboros.Consensus.Shelley.Protocol.TPraos
     (
     )
 
+-- | Family of era-specific block header types.
 type family BHeaderT era where
     BHeaderT Byron = Byron.Header Byron.ByronBlock
     BHeaderT Shelley = TPraos.BHeader StandardCrypto
@@ -60,6 +64,7 @@ type family BHeaderT era where
     BHeaderT Babbage = Header StandardCrypto
     BHeaderT Conway = Header StandardCrypto
 
+-- | Era-indexed block header wrapper.
 newtype BHeader era = BHeader {unBHeader :: BHeaderT era}
     deriving (Generic)
 
@@ -67,6 +72,8 @@ deriving instance Show (BHeaderT era) => Show (BHeader era)
 deriving instance Eq (BHeaderT era) => Eq (BHeader era)
 
 {-# INLINEABLE getEraBHeader #-}
+
+-- | Extract the block header from a block in any era.
 getEraBHeader :: forall era. IsEra era => Block era -> BHeader era
 getEraBHeader = case theEra :: Era era of
     Byron -> \(Block block) -> BHeader $ getHeader block

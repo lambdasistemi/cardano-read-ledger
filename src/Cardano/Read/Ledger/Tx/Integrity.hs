@@ -8,8 +8,11 @@ License: Apache-2.0
 Raw script integrity data extraction from 'Tx'
 -}
 module Cardano.Read.Ledger.Tx.Integrity
-    ( IntegrityType
+    ( -- * Integrity type
+      IntegrityType
     , Integrity (..)
+
+      -- * Extraction
     , getEraIntegrity
     )
 where
@@ -49,6 +52,12 @@ import Data.Maybe.Strict
     ( StrictMaybe
     )
 
+-- |
+-- Era-specific script integrity hash type.
+--
+-- Pre-Alonzo eras return unit @()@ as Plutus scripts are not supported.
+-- Alonzo and later return an optional hash committing to redeemers,
+-- datums, and cost models.
 type family IntegrityType era where
     IntegrityType Byron = ()
     IntegrityType Shelley = ()
@@ -60,6 +69,8 @@ type family IntegrityType era where
         StrictMaybe ScriptIntegrityHash
     IntegrityType Conway =
         StrictMaybe ScriptIntegrityHash
+
+-- | Era-indexed script integrity hash wrapper.
 newtype Integrity era = Integrity (IntegrityType era)
 
 deriving instance Show (IntegrityType era) => Show (Integrity era)

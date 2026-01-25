@@ -8,8 +8,11 @@ License: Apache-2.0
 Raw witnesses data extraction from 'Tx'
 -}
 module Cardano.Read.Ledger.Tx.Witnesses
-    ( WitnessesType
+    ( -- * Witness type
+      WitnessesType
     , Witnesses (..)
+
+      -- * Extraction
     , getEraWitnesses
     ) where
 
@@ -45,6 +48,14 @@ import Control.Lens
     ( view
     )
 
+-- |
+-- Era-specific witness type.
+--
+-- Witness types differ across eras:
+--
+-- * Byron: Unit @()@ (witnesses are inline in the transaction)
+-- * Shelley through Mary: 'ShelleyTxWits' (key and script witnesses)
+-- * Alonzo and later: 'AlonzoTxWits' (adds Plutus scripts and redeemers)
 type family WitnessesType era where
     WitnessesType Byron = ()
     WitnessesType Shelley = ShelleyTxWits Shelley
@@ -54,12 +65,15 @@ type family WitnessesType era where
     WitnessesType Babbage = AlonzoTxWits Babbage
     WitnessesType Conway = AlonzoTxWits Conway
 
+-- | Era-indexed transaction witnesses wrapper.
 newtype Witnesses era = Witnesses (WitnessesType era)
 
 deriving instance Show (WitnessesType era) => Show (Witnesses era)
 deriving instance Eq (WitnessesType era) => Eq (Witnesses era)
 
 {-# INLINEABLE getEraWitnesses #-}
+
+-- | Extract the transaction witnesses from a transaction in any era.
 getEraWitnesses :: forall era. IsEra era => Tx era -> Witnesses era
 getEraWitnesses = case theEra @era of
     Byron -> const $ Witnesses ()
