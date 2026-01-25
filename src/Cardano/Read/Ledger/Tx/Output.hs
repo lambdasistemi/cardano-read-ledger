@@ -113,7 +113,7 @@ getEraCompactAddr = case theEra :: Era era of
     Babbage -> address (view compactAddrTxOutL)
     Conway -> address (view compactAddrTxOutL)
 
--- Helper function for type inference
+-- | Helper function for type inference in 'getEraCompactAddr'.
 address
     :: (OutputType era -> CompactAddrType era)
     -> Output era
@@ -131,7 +131,7 @@ getEraValue = case theEra :: Era era of
     Babbage -> value (view valueTxOutL)
     Conway -> value (view valueTxOutL)
 
--- Helper function for type inference
+-- | Helper function for type inference in 'getEraValue'.
 value :: (OutputType era -> ValueType era) -> Output era -> Value era
 value f (Output x) = Value (f x)
 
@@ -208,7 +208,7 @@ upgradeToOutputConway = case theEra :: Era era of
     Babbage -> onOutput upgradeTxOut
     Conway -> id
 
--- Helper function for type inference
+-- | Helper function for type inference in era upgrade operations.
 onOutput
     :: (OutputType era1 -> OutputType era2)
     -> Output era1

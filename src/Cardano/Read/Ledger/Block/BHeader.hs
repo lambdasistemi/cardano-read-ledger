@@ -2,9 +2,9 @@
 
 {- |
 Copyright: © 2024 Cardano Foundation
--- License: Apache-2.0
---
--- The 'BHeader' type represents a block header.
+License: Apache-2.0
+
+Era-indexed block header type and extraction.
 -}
 module Cardano.Read.Ledger.Block.BHeader
     ( BHeader (..)
