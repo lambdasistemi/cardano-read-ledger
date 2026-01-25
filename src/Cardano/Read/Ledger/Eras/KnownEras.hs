@@ -1,8 +1,9 @@
--- |
--- Copyright: © 2020-2022 IOHK, 2024 Cardano Foundation
--- License: Apache-2.0
---
--- A type list of known eras, useful for indexing types by era.
+{- |
+Copyright: © 2020-2022 IOHK, 2024 Cardano Foundation
+License: Apache-2.0
+
+A type list of known eras, useful for indexing types by era.
+-}
 module Cardano.Read.Ledger.Eras.KnownEras
     ( Era (..)
     , IsEra (..)
@@ -37,9 +38,10 @@ type Alonzo = AlonzoEra
 type Babbage = BabbageEra
 type Conway = ConwayEra
 
--- | Singleton type for eras.
---
--- This GADT provides a value-level representation of eras.
+{- | Singleton type for eras.
+
+This GADT provides a value-level representation of eras.
+-}
 data Era era where
     Byron :: Era ByronEra
     Shelley :: Era ShelleyEra

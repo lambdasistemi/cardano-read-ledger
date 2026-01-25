@@ -1,8 +1,9 @@
--- |
--- Copyright: © 2024 Cardano Foundation
--- License: Apache-2.0
---
--- Example transactions for testing.
+{- |
+Copyright: © 2024 Cardano Foundation
+License: Apache-2.0
+
+Example transactions for testing.
+-}
 module Test.Unit.Cardano.Read.Ledger.TxSpec
     ( byronTx
     , shelleyTx

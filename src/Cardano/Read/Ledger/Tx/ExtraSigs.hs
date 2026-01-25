@@ -1,12 +1,17 @@
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoMonomorphismRestriction #-}
 
--- |
--- Copyright: © 2020-2022 IOHK
--- License: Apache-2.0
---
--- Raw extra signers required data extraction from 'Tx'
-module Cardano.Read.Ledger.Tx.ExtraSigs where
+{- |
+Copyright: © 2020-2022 IOHK
+License: Apache-2.0
+
+Raw extra signers required data extraction from 'Tx'
+-}
+module Cardano.Read.Ledger.Tx.ExtraSigs
+    ( ExtraSigsType
+    , ExtraSigs (..)
+    , getEraExtraSigs
+    ) where
 
 import Prelude
 

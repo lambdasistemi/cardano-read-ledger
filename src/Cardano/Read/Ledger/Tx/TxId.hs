@@ -1,6 +1,9 @@
--- |
--- Copyright: © 2024 Cardano Foundation
--- License: Apache-2.0
+{- |
+Copyright: © 2024 Cardano Foundation
+License: Apache-2.0
+
+Era-indexed transaction identifier extraction.
+-}
 module Cardano.Read.Ledger.Tx.TxId
     ( TxIdType
     , TxId (..)

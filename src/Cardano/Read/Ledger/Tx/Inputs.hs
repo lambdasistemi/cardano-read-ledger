@@ -1,9 +1,10 @@
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoMonomorphismRestriction #-}
 
--- |
--- Copyright: © 2020-2024 IOHK
--- License: Apache-2.0
+{- |
+Copyright: © 2020-2024 IOHK
+License: Apache-2.0
+-}
 module Cardano.Read.Ledger.Tx.Inputs
     ( InputsType
     , Inputs (..)

@@ -1,10 +1,11 @@
 {-# LANGUAGE UndecidableInstances #-}
 
--- |
--- Copyright: © 2024 Cardano Foundation
--- License: Apache-2.0
---
--- Era-indexed transaction output.
+{- |
+Copyright: © 2024 Cardano Foundation
+License: Apache-2.0
+
+Era-indexed transaction output.
+-}
 module Cardano.Read.Ledger.Tx.Output
     ( OutputType
     , Output (..)
@@ -112,7 +113,7 @@ getEraCompactAddr = case theEra :: Era era of
     Babbage -> address (view compactAddrTxOutL)
     Conway -> address (view compactAddrTxOutL)
 
--- Helper function for type inference
+-- | Helper function for type inference in 'getEraCompactAddr'.
 address
     :: (OutputType era -> CompactAddrType era)
     -> Output era
@@ -130,7 +131,7 @@ getEraValue = case theEra :: Era era of
     Babbage -> value (view valueTxOutL)
     Conway -> value (view valueTxOutL)
 
--- Helper function for type inference
+-- | Helper function for type inference in 'getEraValue'.
 value :: (OutputType era -> ValueType era) -> Output era -> Value era
 value f (Output x) = Value (f x)
 
@@ -140,9 +141,10 @@ value f (Output x) = Value (f x)
 
 {-# INLINEABLE upgradeToOutputBabbage #-}
 
--- | Upgrade an 'Output' to the 'Babbage' era if possibile.
---
--- Hardfork: Update this function to the new era.
+{- | Upgrade an 'Output' to the 'Babbage' era if possibile.
+
+Hardfork: Update this function to the new era.
+-}
 upgradeToOutputBabbage
     :: forall era
      . IsEra era
@@ -175,9 +177,10 @@ upgradeToOutputBabbage = case theEra :: Era era of
 
 {-# INLINEABLE upgradeToOutputConway #-}
 
--- | Upgrade an 'Output' to the 'Conway' era.
---
--- Hardfork: Update this function to the next era.
+{- | Upgrade an 'Output' to the 'Conway' era.
+
+Hardfork: Update this function to the next era.
+-}
 upgradeToOutputConway
     :: forall era. IsEra era => Output era -> Output Conway
 upgradeToOutputConway = case theEra :: Era era of
@@ -205,7 +208,7 @@ upgradeToOutputConway = case theEra :: Era era of
     Babbage -> onOutput upgradeTxOut
     Conway -> id
 
--- Helper function for type inference
+-- | Helper function for type inference in era upgrade operations.
 onOutput
     :: (OutputType era1 -> OutputType era2)
     -> Output era1
@@ -239,9 +242,10 @@ serializeOutput = case theEra :: Era era of
 
 {-# INLINEABLE deserializeOutput #-}
 
--- | Deserialize an 'Output' from the binary format.
---
--- prop> ∀ o.  deserializeOutput (serializeOutput o) == Just o
+{- | Deserialize an 'Output' from the binary format.
+
+prop> ∀ o.  deserializeOutput (serializeOutput o) == Just o
+-}
 deserializeOutput
     :: forall era
      . IsEra era

@@ -1,10 +1,11 @@
 {-# LANGUAGE UndecidableInstances #-}
 
--- |
--- Copyright: © 2024 Cardano Foundation
--- License: Apache-2.0
---
--- Era-indexed value.
+{- |
+Copyright: © 2024 Cardano Foundation
+License: Apache-2.0
+
+Era-indexed value.
+-}
 module Cardano.Read.Ledger.Value
     ( ValueType
     , Value (..)

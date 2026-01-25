@@ -1,10 +1,11 @@
 {-# LANGUAGE UndecidableInstances #-}
 
--- |
--- Copyright: © 2020-2022 IOHK
--- License: Apache-2.0
---
--- Prototocol parameters.
+{- |
+Copyright: © 2020-2022 IOHK
+License: Apache-2.0
+
+Prototocol parameters.
+-}
 module Cardano.Read.Ledger.PParams
     ( PParamsType
     , PParams (..)
@@ -25,16 +26,17 @@ import Cardano.Read.Ledger.Eras
     , Shelley
     )
 
--- | Protocol parameters of different eras.
---
--- See https://cips.cardano.org/cip/CIP-9
--- for more information on the meaning of these parameters.
---
--- In the Shelley-based eras, this only includes protocol
--- parameters which can be changed by an update proposal.
--- This does not include some parameters such as the
--- \"length of a slot in seconds\"; the Shelley specification
--- calls such parameters \"Global Constants\".
+{- | Protocol parameters of different eras.
+
+See https://cips.cardano.org/cip/CIP-9
+for more information on the meaning of these parameters.
+
+In the Shelley-based eras, this only includes protocol
+parameters which can be changed by an update proposal.
+This does not include some parameters such as the
+\"length of a slot in seconds\"; the Shelley specification
+calls such parameters \"Global Constants\".
+-}
 type family PParamsType era where
     PParamsType Byron = BY.ProtocolParameters
     PParamsType Shelley = SH.PParams Shelley

@@ -1,8 +1,9 @@
--- |
--- Copyright: © 2020-2022 IOHK, 2024 Cardano Foundation
--- License: Apache-2.0
---
--- Binary serialization of transactions.
+{- |
+Copyright: © 2020-2022 IOHK, 2024 Cardano Foundation
+License: Apache-2.0
+
+Binary serialization of transactions.
+-}
 module Cardano.Read.Ledger.Tx.CBOR
     ( serializeTx
     , deserializeTx
