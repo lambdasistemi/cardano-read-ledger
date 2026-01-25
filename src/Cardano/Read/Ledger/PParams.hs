@@ -7,7 +7,8 @@ License: Apache-2.0
 Prototocol parameters.
 -}
 module Cardano.Read.Ledger.PParams
-    ( PParamsType
+    ( -- * Protocol parameters type
+      PParamsType
     , PParams (..)
     )
 where
@@ -46,6 +47,7 @@ type family PParamsType era where
     PParamsType Babbage = SH.PParams Babbage
     PParamsType Conway = SH.PParams Conway
 
+-- | Era-indexed protocol parameters wrapper.
 newtype PParams era = PParams (PParamsType era)
 
 deriving instance Show (PParamsType era) => Show (PParams era)

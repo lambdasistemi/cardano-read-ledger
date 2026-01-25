@@ -50,6 +50,11 @@ import Data.Set
     ( Set
     )
 
+-- |
+-- Era-specific extra signers type.
+--
+-- Pre-Alonzo eras return unit @()@ as extra signers are not supported.
+-- Alonzo and later return a set of key hashes that must sign the transaction.
 type family ExtraSigsType era where
     ExtraSigsType Byron = ()
     ExtraSigsType Shelley = ()
@@ -59,6 +64,7 @@ type family ExtraSigsType era where
     ExtraSigsType Babbage = Set (KeyHash 'Witness)
     ExtraSigsType Conway = Set (KeyHash 'Witness)
 
+-- | Era-indexed required extra signers wrapper.
 newtype ExtraSigs era = ExtraSigs (ExtraSigsType era)
 
 deriving instance Show (ExtraSigsType era) => Show (ExtraSigs era)

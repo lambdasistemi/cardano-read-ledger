@@ -7,8 +7,13 @@ License: Apache-2.0
 The 'Block' type.
 -}
 module Cardano.Read.Ledger.Block.Block
-    ( ConsensusBlock
+    ( -- * Consensus block type
+      ConsensusBlock
+
+      -- * Era-indexed block
     , Block (..)
+
+      -- * Conversions
     , fromConsensusBlock
     , toConsensusBlock
     ) where
@@ -45,7 +50,9 @@ using the same cryptographic functionalities as Mainnet.
 -}
 type ConsensusBlock = O.CardanoBlock O.StandardCrypto
 
--- Family of era-specific block types
+-- |
+-- Family of era-specific block types.
+--
 -- TODO: ADP-3351 The results of this type family should be ledger types,
 -- not ouroboros-consensus types.
 type family BlockT era where
@@ -57,6 +64,7 @@ type family BlockT era where
     BlockT Babbage = O.ShelleyBlock (Praos O.StandardCrypto) Babbage
     BlockT Conway = O.ShelleyBlock (Praos O.StandardCrypto) Conway
 
+-- | Era-indexed block wrapper around the consensus block type.
 newtype Block era = Block {unBlock :: BlockT era}
 
 deriving instance Show (BlockT era) => Show (Block era)
@@ -76,6 +84,8 @@ fromConsensusBlock = \case
     O.BlockConway block -> EraValue (Block block :: Block Conway)
 
 {-# INLINEABLE toConsensusBlock #-}
+
+-- | Convert an era-indexed 'Block' back to a 'ConsensusBlock'.
 toConsensusBlock
     :: forall era. IsEra era => Block era -> ConsensusBlock
 toConsensusBlock = case theEra :: Era era of
