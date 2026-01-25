@@ -8,8 +8,11 @@ License: Apache-2.0
 Raw collateral output data extraction from 'Tx'
 -}
 module Cardano.Read.Ledger.Tx.CollateralOutputs
-    ( CollateralOutputsType
+    ( -- * Collateral output type
+      CollateralOutputsType
     , CollateralOutputs (..)
+
+      -- * Extraction
     , getEraCollateralOutputs
     )
 where
@@ -56,6 +59,12 @@ import Data.Maybe.Strict
     ( StrictMaybe
     )
 
+{- |
+Era-specific collateral return output type.
+
+Pre-Babbage eras return unit @()@ as collateral return is not supported.
+Babbage and later return an optional output for collateral change.
+-}
 type family CollateralOutputsType era where
     CollateralOutputsType Byron = ()
     CollateralOutputsType Shelley = ()
@@ -67,6 +76,7 @@ type family CollateralOutputsType era where
     CollateralOutputsType Conway =
         StrictMaybe (BabbageTxOut Conway)
 
+-- | Era-indexed collateral return output wrapper.
 newtype CollateralOutputs era = CollateralOutputs (CollateralOutputsType era)
 
 deriving instance

@@ -6,8 +6,11 @@ Copyright: © 2020-2024 IOHK
 License: Apache-2.0
 -}
 module Cardano.Read.Ledger.Tx.Inputs
-    ( InputsType
+    ( -- * Input types
+      InputsType
     , Inputs (..)
+
+      -- * Extraction
     , getEraInputs
     )
 where
@@ -47,6 +50,11 @@ import Data.Set
     ( Set
     )
 
+{- |
+Era-specific input collection type.
+
+Byron uses a non-empty list while later eras use a set.
+-}
 type family InputsType era where
     InputsType Byron = NonEmpty BY.TxIn
     InputsType Shelley = Set SH.TxIn
@@ -55,12 +63,16 @@ type family InputsType era where
     InputsType Alonzo = Set SH.TxIn
     InputsType Babbage = Set SH.TxIn
     InputsType Conway = Set SH.TxIn
+
+-- | Era-indexed transaction inputs wrapper.
 newtype Inputs era = Inputs (InputsType era)
 
 deriving instance Show (InputsType era) => Show (Inputs era)
 deriving instance Eq (InputsType era) => Eq (Inputs era)
 
 {-# INLINEABLE getEraInputs #-}
+
+-- | Extract the transaction inputs from a transaction in any era.
 getEraInputs :: forall era. IsEra era => Tx era -> Inputs era
 getEraInputs = case theEra @era of
     Byron -> onTx $ \tx -> Inputs $ BY.txInputs $ BY.taTx tx

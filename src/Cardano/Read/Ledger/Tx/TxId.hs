@@ -5,8 +5,11 @@ License: Apache-2.0
 Era-indexed transaction identifier extraction.
 -}
 module Cardano.Read.Ledger.Tx.TxId
-    ( TxIdType
+    ( -- * Transaction ID type
+      TxIdType
     , TxId (..)
+
+      -- * Extraction
     , getEraTxId
     )
 where
@@ -47,6 +50,7 @@ import Control.Lens
     ( (^.)
     )
 
+-- | Era-specific transaction ID type.
 type family TxIdType era where
     TxIdType Byron = BY.TxId
     TxIdType Shelley = SH.TxIn.TxId
@@ -56,9 +60,12 @@ type family TxIdType era where
     TxIdType Babbage = SH.TxIn.TxId
     TxIdType Conway = SH.TxIn.TxId
 
+-- | Era-indexed transaction ID wrapper.
 newtype TxId era = TxId {unTxId :: TxIdType era}
 
 {-# INLINEABLE getEraTxId #-}
+
+-- | Extract the transaction ID from a transaction in any era.
 getEraTxId :: forall era. IsEra era => Tx era -> TxId era
 getEraTxId = case theEra :: Era era of
     Byron -> TxId . onTx byronTxId

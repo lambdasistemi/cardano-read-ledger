@@ -11,10 +11,14 @@ module Cardano.Read.Ledger.Eras.EraValue
       EraValue (..)
     , getEra
     , knownEras
+
+      -- * Transformations
     , applyEraFun
     , applyEraFunValue
     , extractEraValue
     , sequenceEraValue
+
+      -- * Serialization
     , parseEraIndex
     , eraValueSerialize
     )
@@ -45,7 +49,13 @@ import Generics.SOP
     , (:.:) (..)
     )
 
--- | A value which is in one particular 'Era'.
+{- |
+A value which is in one particular 'Era'.
+
+This existential type wraps an era-indexed value @f era@ while hiding
+the specific era. Pattern matching on 'EraValue' brings the 'IsEra'
+constraint into scope, allowing era-specific operations.
+-}
 data EraValue f = forall (era :: Type). IsEra era => EraValue (f era)
 
 {-# INLINEABLE getEra #-}
@@ -113,22 +123,34 @@ instance (All (Compose NFData f) KnownEras) => NFData (EraValue f) where
         Babbage -> rnf x
         Conway -> rnf x
 
--- | Apply an 'EraFun' to an 'EraValue'.
+{- |
+Apply an era-polymorphic function to an 'EraValue', producing
+an era-independent result.
+-}
 applyEraFun
     :: (forall era. IsEra era => f era -> g) -> EraValue f -> g
 applyEraFun f (EraValue x) = f x
 
+{- |
+Apply an era-polymorphic function to an 'EraValue', producing
+another 'EraValue' with a different type constructor.
+-}
 applyEraFunValue
     :: (forall era. IsEra era => f era -> g era)
     -> EraValue f
     -> EraValue g
 applyEraFunValue f (EraValue x) = EraValue (f x)
 
--- | Extract an era indipendent value.
+-- | Extract an era-independent value from a constant 'EraValue'.
 extractEraValue :: EraValue (K a) -> a
 extractEraValue (EraValue (K x)) = x
 
 {-# INLINEABLE parseEraIndex #-}
+
+{- |
+Parse an era index (0-6) into an 'EraValue' containing the 'Era' singleton.
+Returns 'Nothing' for invalid indices.
+-}
 parseEraIndex :: Int -> Maybe (EraValue Era)
 parseEraIndex ix = case ix of
     0 -> Just $ EraValue Byron

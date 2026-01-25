@@ -7,12 +7,19 @@ License: Apache-2.0
 Era-indexed transaction output.
 -}
 module Cardano.Read.Ledger.Tx.Output
-    ( OutputType
+    ( -- * Output type
+      OutputType
     , Output (..)
+
+      -- * Accessors
     , getEraCompactAddr
     , getEraValue
+
+      -- * Era upgrades
     , upgradeToOutputBabbage
     , upgradeToOutputConway
+
+      -- * Serialization
     , deserializeOutput
     , serializeOutput
     )
@@ -83,6 +90,7 @@ import Data.Text
     Output
 ------------------------------------------------------------------------------}
 
+-- | Era-specific single output type.
 type family OutputType era where
     OutputType Byron = BY.TxOut
     OutputType Shelley = ShelleyTxOut Shelley
@@ -92,6 +100,7 @@ type family OutputType era where
     OutputType Babbage = BabbageTxOut Babbage
     OutputType Conway = BabbageTxOut Conway
 
+-- | Era-indexed single transaction output wrapper.
 newtype Output era = Output (OutputType era)
 
 deriving instance Show (OutputType era) => Show (Output era)
@@ -102,6 +111,8 @@ deriving instance Eq (OutputType era) => Eq (Output era)
 ------------------------------------------------------------------------------}
 
 {-# INLINEABLE getEraCompactAddr #-}
+
+-- | Extract the compact address from an output in any era.
 getEraCompactAddr
     :: forall era. IsEra era => Output era -> CompactAddr era
 getEraCompactAddr = case theEra :: Era era of
@@ -121,6 +132,8 @@ address
 address f (Output x) = CompactAddr (f x)
 
 {-# INLINEABLE getEraValue #-}
+
+-- | Extract the value from an output in any era.
 getEraValue :: forall era. IsEra era => Output era -> Value era
 getEraValue = case theEra :: Era era of
     Byron -> value BY.txOutValue

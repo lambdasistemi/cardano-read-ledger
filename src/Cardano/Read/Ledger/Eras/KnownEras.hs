@@ -5,10 +5,15 @@ License: Apache-2.0
 A type list of known eras, useful for indexing types by era.
 -}
 module Cardano.Read.Ledger.Eras.KnownEras
-    ( Era (..)
+    ( -- * Era singleton
+      Era (..)
     , IsEra (..)
+
+      -- * Known eras
     , KnownEras
     , indexOfEra
+
+      -- * Era type aliases
     , Byron
     , Shelley
     , Allegra
@@ -30,12 +35,25 @@ import Cardano.Ledger.Api
     , ShelleyEra
     )
 
+-- | The Byron era (pre-Shelley).
 type Byron = ByronEra
+
+-- | The Shelley era (first proof-of-stake era).
 type Shelley = ShelleyEra
+
+-- | The Allegra era (token locking).
 type Allegra = AllegraEra
+
+-- | The Mary era (multi-asset support).
 type Mary = MaryEra
+
+-- | The Alonzo era (Plutus smart contracts).
 type Alonzo = AlonzoEra
+
+-- | The Babbage era (Plutus V2, reference inputs).
 type Babbage = BabbageEra
+
+-- | The Conway era (governance).
 type Conway = ConwayEra
 
 {- | Singleton type for eras.
@@ -54,8 +72,14 @@ data Era era where
 deriving instance Eq (Era era)
 deriving instance Show (Era era)
 
--- | Singleton class for eras.
+{- |
+Singleton class for eras.
+
+This class provides a way to obtain the 'Era' value for a given era type.
+All known eras have instances of this class.
+-}
 class IsEra era where
+    -- | Get the singleton 'Era' value for this era type.
     theEra :: Era era
 
 instance IsEra ByronEra where theEra = Byron

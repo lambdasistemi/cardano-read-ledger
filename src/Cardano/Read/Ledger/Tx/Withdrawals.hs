@@ -8,10 +8,13 @@ License: Apache-2.0
 Raw withdrawals data extraction from 'Tx'
 -}
 module Cardano.Read.Ledger.Tx.Withdrawals
-    ( WithdrawalsType
+    ( -- * Withdrawal type
+      WithdrawalsType
     , Withdrawals (..)
-    , getEraWithdrawals
     , RewardWithdrawals
+
+      -- * Extraction
+    , getEraWithdrawals
     , shelleyWithdrawals
     ) where
 
@@ -53,6 +56,12 @@ import Data.Map
     ( Map
     )
 
+{- |
+Era-specific withdrawal type.
+
+Byron does not support staking, so withdrawals return unit @()@.
+Shelley and later return a map from reward accounts to coin amounts.
+-}
 type family WithdrawalsType era where
     WithdrawalsType Byron = ()
     WithdrawalsType Shelley = RewardWithdrawals
@@ -62,8 +71,10 @@ type family WithdrawalsType era where
     WithdrawalsType Babbage = RewardWithdrawals
     WithdrawalsType Conway = RewardWithdrawals
 
+-- | Map from reward accounts to coin amounts being withdrawn.
 type RewardWithdrawals = Map RewardAccount Coin
 
+-- | Era-indexed stake reward withdrawals wrapper.
 newtype Withdrawals era
     = Withdrawals {withdrawalsAsMap :: WithdrawalsType era}
 
@@ -86,6 +97,7 @@ getEraWithdrawals = case theEra @era of
   where
     withdrawals = onTx $ Withdrawals . shelleyWithdrawals
 
+-- | Extract withdrawals from a Shelley-era (or later) transaction.
 shelleyWithdrawals
     :: Ledger.EraTx era
     => Ledger.Tx era

@@ -2,11 +2,22 @@
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoMonomorphismRestriction #-}
 
+{- |
+Module      : Cardano.Read.Ledger.Tx.Hash
+Copyright   : © 2024 Cardano Foundation
+License     : Apache-2.0
+
+Transaction hash extraction as raw bytes. This provides the hash
+digest for a transaction across all eras.
+-}
 module Cardano.Read.Ledger.Tx.Hash
-    ( byronTxHash
+    ( -- * Hash extraction
+      getEraTxHash
+
+      -- * Era-specific helpers
+    , byronTxHash
     , shelleyTxHash
     , fromShelleyTxId
-    , getEraTxHash
     )
 where
 
@@ -59,13 +70,16 @@ getEraTxHash = case theEra @era of
   where
     mkShelleyHash = onTx $ \tx -> shelleyTxHash tx
 
+-- | Extract the transaction hash from a Shelley-era (or later) transaction.
 shelleyTxHash
     :: SL.Core.EraTx era => SL.Core.Tx era -> Crypto.ByteString
 shelleyTxHash tx = fromShelleyTxId $ txIdTxBody (tx ^. bodyTxL)
 
+-- | Extract the transaction hash from a Byron-era transaction.
 byronTxHash :: ATxAux a -> Crypto.ByteString
 byronTxHash = CryptoC.hashToBytes . serializeCborHash . taTx
 
+-- | Convert a Shelley transaction ID to raw bytes.
 fromShelleyTxId :: TxId -> Crypto.ByteString
 fromShelleyTxId (TxId h) =
     Crypto.hashToBytes $ SafeHash.extractHash h

@@ -8,8 +8,11 @@ License: Apache-2.0
 Raw fee data extraction from 'Tx'
 -}
 module Cardano.Read.Ledger.Tx.Fee
-    ( FeeType
+    ( -- * Fee type
+      FeeType
     , Fee (..)
+
+      -- * Extraction
     , getEraFee
     )
 where
@@ -44,6 +47,12 @@ import Control.Lens
     ( (^.)
     )
 
+{- |
+Era-specific fee type.
+
+Byron returns unit @()@ as fees are implicit. Shelley and later
+return 'Coin' (lovelace amount).
+-}
 type family FeeType era where
     FeeType Byron = ()
     FeeType Shelley = Coin
@@ -53,6 +62,7 @@ type family FeeType era where
     FeeType Babbage = Coin
     FeeType Conway = Coin
 
+-- | Era-indexed transaction fee wrapper.
 newtype Fee era = Fee (FeeType era)
 
 deriving instance Show (FeeType era) => Show (Fee era)

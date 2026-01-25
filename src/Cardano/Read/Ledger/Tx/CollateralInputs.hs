@@ -8,8 +8,11 @@ License: Apache-2.0
 Raw collateral inputs data extraction from 'Tx'
 -}
 module Cardano.Read.Ledger.Tx.CollateralInputs
-    ( CollateralInputsType
+    ( -- * Collateral input type
+      CollateralInputsType
     , CollateralInputs (..)
+
+      -- * Extraction
     , getEraCollateralInputs
     )
 where
@@ -47,6 +50,12 @@ import Data.Set
     ( Set
     )
 
+{- |
+Era-specific collateral inputs type.
+
+Pre-Alonzo eras return unit @()@ as collateral is not supported.
+Alonzo and later return a set of transaction inputs used as collateral.
+-}
 type family CollateralInputsType era where
     CollateralInputsType Byron = ()
     CollateralInputsType Shelley = ()
@@ -56,6 +65,7 @@ type family CollateralInputsType era where
     CollateralInputsType Babbage = Set TxIn
     CollateralInputsType Conway = Set TxIn
 
+-- | Era-indexed collateral inputs wrapper.
 newtype CollateralInputs era = CollateralInputs (CollateralInputsType era)
 
 deriving instance

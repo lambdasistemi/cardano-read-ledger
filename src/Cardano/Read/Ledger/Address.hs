@@ -7,8 +7,11 @@ License: Apache-2.0
 Era-indexed address types.
 -}
 module Cardano.Read.Ledger.Address
-    ( CompactAddrType
+    ( -- * Compact address type
+      CompactAddrType
     , CompactAddr (..)
+
+      -- * Conversions
     , translateCompactAddrShelleyFromByron
     )
 where
@@ -28,9 +31,10 @@ import Cardano.Read.Ledger.Eras
     )
 
 {-----------------------------------------------------------------------------
-    Output
+    Compact address
 ------------------------------------------------------------------------------}
 
+-- | Era-specific compact address type.
 type family CompactAddrType era where
     CompactAddrType Byron = BY.CompactAddress
     CompactAddrType Shelley = SH.CompactAddr
@@ -40,11 +44,13 @@ type family CompactAddrType era where
     CompactAddrType Babbage = SH.CompactAddr
     CompactAddrType Conway = SH.CompactAddr
 
+-- | Era-indexed compact address wrapper.
 newtype CompactAddr era = CompactAddr (CompactAddrType era)
 
 deriving instance Show (CompactAddrType era) => Show (CompactAddr era)
 deriving instance Eq (CompactAddrType era) => Eq (CompactAddr era)
 
+-- | Convert a Byron compact address to a Shelley compact address.
 translateCompactAddrShelleyFromByron
     :: CompactAddrType Byron -> CompactAddrType Shelley
 translateCompactAddrShelleyFromByron = SH.fromBoostrapCompactAddress

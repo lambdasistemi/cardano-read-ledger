@@ -8,8 +8,11 @@ License: Apache-2.0
 Raw mint data extraction from 'Tx'
 -}
 module Cardano.Read.Ledger.Tx.Metadata
-    ( MetadataType
+    ( -- * Metadata type
+      MetadataType
     , Metadata (..)
+
+      -- * Extraction
     , getEraMetadata
     ) where
 
@@ -51,6 +54,12 @@ import Data.Maybe.Strict
     ( StrictMaybe
     )
 
+{- |
+Era-specific metadata (auxiliary data) type.
+
+Byron returns unit @()@ as metadata is not supported.
+Later eras return optional auxiliary data structures.
+-}
 type family MetadataType era where
     MetadataType Byron = ()
     MetadataType Shelley = StrictMaybe (ShelleyTxAuxData Shelley)
@@ -60,12 +69,15 @@ type family MetadataType era where
     MetadataType Babbage = StrictMaybe (AlonzoTxAuxData Babbage)
     MetadataType Conway = StrictMaybe (AlonzoTxAuxData Conway)
 
+-- | Era-indexed transaction metadata wrapper.
 newtype Metadata era = Metadata (MetadataType era)
 
 deriving instance Show (MetadataType era) => Show (Metadata era)
 deriving instance Eq (MetadataType era) => Eq (Metadata era)
 
 {-# INLINEABLE getEraMetadata #-}
+
+-- | Extract the metadata from a transaction in any era.
 getEraMetadata :: forall era. IsEra era => Tx era -> Metadata era
 getEraMetadata = case theEra @era of
     Byron -> \_ -> Metadata ()
